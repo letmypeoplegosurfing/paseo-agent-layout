@@ -1,0 +1,101 @@
+{
+  "en": {
+    "guide": "Guide",
+    "ask": "Ask in a chat",
+    "askHint": "For example: “Open the report beside you” or “Put the diff at the bottom”.",
+    "can": "What agents can do",
+    "canHint": "Open files, the diff, terminals and chats, split panes, and move, focus and close tabs.",
+    "cannot": "What agents cannot do",
+    "cannotHint": "Close terminals, chats, browser tabs or tabs with unsaved changes.",
+    "tools": "If nothing happens",
+    "toolsHint": "Turn on Enable tools in the settings of the host. Agents that run inside a terminal do not get these tools."
+  },
+  "ko": {
+    "guide": "사용 안내",
+    "ask": "채팅에서 요청하기",
+    "askHint": "예: “보고서를 옆에 열어 줘”, “변경 사항을 아래쪽에 띄워 줘”",
+    "can": "에이전트가 할 수 있는 일",
+    "canHint": "파일, 변경 사항, 터미널, 채팅을 열고 창을 분할하며, 탭을 옮기거나 선택하거나 닫습니다.",
+    "cannot": "에이전트가 할 수 없는 일",
+    "cannotHint": "터미널, 채팅, 브라우저 탭과 저장하지 않은 변경 사항이 있는 탭은 닫을 수 없습니다.",
+    "tools": "동작하지 않을 때",
+    "toolsHint": "호스트 설정에서 ‘도구 활성화’를 켜세요. 터미널 안에서 실행한 에이전트는 이 도구를 사용할 수 없습니다."
+  },
+  "ja": {
+    "guide": "使い方",
+    "ask": "チャットで頼む",
+    "askHint": "例：「レポートを隣に開いて」「差分を下に表示して」",
+    "can": "エージェントができること",
+    "canHint": "ファイル、差分、ターミナル、チャットを開き、ペインを分割し、タブを移動、選択、終了します。",
+    "cannot": "エージェントができないこと",
+    "cannotHint": "ターミナル、チャット、ブラウザーのタブと、未保存の変更があるタブは閉じられません。",
+    "tools": "動作しないとき",
+    "toolsHint": "ホストの設定で「ツールを有効にする」をオンにします。ターミナル内のエージェントはこのツールを使えません。"
+  },
+  "zh-CN": {
+    "guide": "使用指南",
+    "ask": "在聊天中提出要求",
+    "askHint": "例如：“在旁边打开报告”或“把差异放在底部”。",
+    "can": "智能体可以做什么",
+    "canHint": "打开文件、差异、终端和聊天，拆分窗格，以及移动、聚焦和关闭标签页。",
+    "cannot": "智能体不能做什么",
+    "cannotHint": "不能关闭终端、聊天、浏览器标签页或有未保存更改的标签页。",
+    "tools": "没有反应时",
+    "toolsHint": "请在主机设置中开启“启用工具”。在终端内运行的智能体无法使用这些工具。"
+  },
+  "es": {
+    "guide": "Guía",
+    "ask": "Pedirlo en un chat",
+    "askHint": "Por ejemplo: «Abre el informe a tu lado» o «Pon los cambios abajo».",
+    "can": "Qué pueden hacer los agentes",
+    "canHint": "Abrir archivos, cambios, terminales y chats, dividir paneles, y mover, enfocar y cerrar pestañas.",
+    "cannot": "Qué no pueden hacer",
+    "cannotHint": "Cerrar terminales, chats, pestañas del navegador o pestañas con cambios sin guardar.",
+    "tools": "Si no ocurre nada",
+    "toolsHint": "Activa Habilitar herramientas en los ajustes del host. Los agentes que se ejecutan en una terminal no reciben estas herramientas."
+  },
+  "fr": {
+    "guide": "Guide",
+    "ask": "Demander dans un chat",
+    "askHint": "Par exemple : « Ouvre le rapport à côté de toi » ou « Mets le diff en bas ».",
+    "can": "Ce que les agents peuvent faire",
+    "canHint": "Ouvrir des fichiers, le diff, des terminaux et des chats, diviser les volets, et déplacer, activer et fermer des onglets.",
+    "cannot": "Ce qu’ils ne peuvent pas faire",
+    "cannotHint": "Fermer des terminaux, des chats, des onglets de navigateur ou des onglets contenant des modifications non enregistrées.",
+    "tools": "Si rien ne se passe",
+    "toolsHint": "Activez Activer les outils dans les réglages de l’hôte. Les agents exécutés dans un terminal ne reçoivent pas ces outils."
+  },
+  "pt-BR": {
+    "guide": "Guia",
+    "ask": "Pedir em um chat",
+    "askHint": "Por exemplo: “Abra o relatório ao seu lado” ou “Coloque o diff embaixo”.",
+    "can": "O que os agentes podem fazer",
+    "canHint": "Abrir arquivos, o diff, terminais e chats, dividir painéis, e mover, focar e fechar abas.",
+    "cannot": "O que eles não podem fazer",
+    "cannotHint": "Fechar terminais, chats, abas do navegador ou abas com alterações não salvas.",
+    "tools": "Se nada acontecer",
+    "toolsHint": "Ative Ativar ferramentas nas configurações do host. Agentes executados em um terminal não recebem essas ferramentas."
+  },
+  "ru": {
+    "guide": "Руководство",
+    "ask": "Попросите в чате",
+    "askHint": "Например: «Открой отчёт рядом с собой» или «Покажи изменения внизу».",
+    "can": "Что могут агенты",
+    "canHint": "Открывать файлы, изменения, терминалы и чаты, разделять панели, перемещать, выбирать и закрывать вкладки.",
+    "cannot": "Чего агенты не могут",
+    "cannotHint": "Закрывать терминалы, чаты, вкладки браузера и вкладки с несохранёнными изменениями.",
+    "tools": "Если ничего не происходит",
+    "toolsHint": "Включите «Включить инструменты» в настройках хоста. Агенты, запущенные в терминале, не получают эти инструменты."
+  },
+  "ar": {
+    "guide": "الدليل",
+    "ask": "اطلب في المحادثة",
+    "askHint": "مثال: «افتح التقرير بجانبك» أو «ضع التغييرات في الأسفل».",
+    "can": "ما يمكن للوكلاء فعله",
+    "canHint": "فتح الملفات والتغييرات والطرفيات والمحادثات، وتقسيم الأجزاء، ونقل علامات التبويب وتحديدها وإغلاقها.",
+    "cannot": "ما لا يمكنهم فعله",
+    "cannotHint": "إغلاق الطرفيات أو المحادثات أو علامات تبويب المتصفح أو علامات التبويب ذات التغييرات غير المحفوظة.",
+    "tools": "إذا لم يحدث شيء",
+    "toolsHint": "فعّل «تمكين الأدوات» في إعدادات المضيف. الوكلاء الذين يعملون داخل طرفية لا يحصلون على هذه الأدوات."
+  }
+}

@@ -1,9 +1,16 @@
 import type { PluginClientContext } from "@getpaseo/plugin/client";
 import { isActive, onActivity } from "./client/activity";
 import { arrange } from "./client/arrange";
+import { Guide, guideMessages } from "./client/guide";
 import { activeRpc, commandsSubscription, resultRpc } from "./shared/layout";
 
 export default function contribute(client: PluginClientContext) {
+  client.addSettingsScreen({
+    id: "guide",
+    title: guideMessages.message("guide"),
+    icon: "BookOpen",
+    Component: Guide,
+  });
   const clientId = `${Date.now()}-${Math.random()}`;
   const reportActive = () => void client.rpc(activeRpc, { clientId }).catch(() => undefined);
   const stopCommands = client.subscribe(

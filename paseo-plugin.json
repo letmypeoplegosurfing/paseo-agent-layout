@@ -2,6 +2,7 @@
   "id": "paseo-agent-layout",
   "name": "Agent Layout",
   "description": "Lets agents in chats open files and split panes in their own workspace.",
+  "icon": "assets/icon.png",
   "media": ["assets/layout.png"],
   "translations": {
     "ko": {
