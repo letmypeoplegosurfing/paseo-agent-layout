@@ -1,0 +1,13 @@
+{
+  "id": "paseo-agent-layout",
+  "name": "Agent Layout",
+  "description": "Lets agents in chats open files and split panes in their own workspace.",
+  "media": ["assets/layout.png"],
+  "translations": {
+    "ko": {
+      "name": "Agent Layout",
+      "description": "채팅의 에이전트가 자신의 워크스페이스에서 파일을 열고 창을 분할할 수 있게 합니다."
+    }
+  },
+  "requirements": { "paseo": ">=0.22.4" }
+}

@@ -1,0 +1,28 @@
+import type { PluginClientContext } from "@getpaseo/plugin/client";
+import { isActive, onActivity } from "./client/activity";
+import { arrange } from "./client/arrange";
+import { activeRpc, commandsSubscription, resultRpc } from "./shared/layout";
+
+export default function contribute(client: PluginClientContext) {
+  const clientId = `${Date.now()}-${Math.random()}`;
+  const reportActive = () => void client.rpc(activeRpc, { clientId }).catch(() => undefined);
+  const stopCommands = client.subscribe(
+    commandsSubscription,
+    { clientId, active: isActive() },
+    async ({ id, caller, command }) => {
+      const { workspaceId } = caller;
+      const workspace = client.paseo.workspaces.ref(workspaceId);
+      const directory =
+        workspace.directory ?? (await workspace.refresh().catch(() => null))?.workspaceDirectory;
+      const layout = client.workspaceLayout(workspaceId);
+      const result = await arrange(layout, directory ?? null, caller, command);
+      await client.rpc(resultRpc, { id, result }).catch(() => undefined);
+    },
+  );
+  stopCommands.ready.catch((error) => console.error("[agent-layout]", error));
+  const stopActivity = onActivity(reportActive);
+  return () => {
+    stopActivity();
+    stopCommands();
+  };
+}
