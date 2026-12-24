@@ -1,14 +1,16 @@
 {
   "id": "paseo-agent-layout",
   "name": "Agent Layout",
-  "description": "Lets agents in chats open files and split panes in their own workspace.",
+  "description": "Say \"open the report beside you\" and your agent arranges the panes.",
   "icon": "assets/icon.png",
-  "media": ["assets/layout.png"],
+  "media": ["assets/layout.png", "assets/layout.gif"],
   "translations": {
     "ko": {
       "name": "Agent Layout",
-      "description": "채팅의 에이전트가 자신의 워크스페이스에서 파일을 열고 창을 분할할 수 있게 합니다."
+      "description": "\"보고서를 옆에 열어 줘\"라고 말하면 에이전트가 창을 배치합니다."
     }
   },
-  "requirements": { "paseo": ">=0.22.4" }
+  "requirements": {
+    "paseo": ">=0.22.4"
+  }
 }
