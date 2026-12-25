@@ -1,11 +1,23 @@
-Lets agents show you files and arrange the panes of the workspace they run in. Ask in your own words, for example "open the report beside you" or "put the diff at the bottom".
+Say "open the report beside you" and the report opens beside the chat. Agent Layout lets the agents in your Paseo chats open files and arrange the panes of their workspace.
 
-An agent can:
+## Ask in your own words
 
-- see which panes and tabs are open, and which one is its own
-- open files, the diff, the pull request, terminals and chats, in a new split or an existing pane
-- move, focus and close tabs
+- "Open the report beside you."
+- "Put the diff at the bottom."
+- "Show me both versions side by side."
 
-Your typing focus stays where it is unless you ask for it to move. Agents cannot close terminals, chats or browser tabs, nor tabs with unsaved changes. If several Paseo windows or devices are open, the one you used last changes.
+## More than files
 
-Agents in Paseo chats get the tools if "Enable tools" is on for the host. Agents that run inside a terminal, such as the Claude Code command line, do not. What the tools return, the titles and file paths of the open tabs, goes to the agent and so to its provider. Nothing is sent to other services.
+Agents can open files, the diff, the pull request, terminals and chats, in a new split or in a pane you already have. They can also move, focus and close tabs.
+
+## You stay in control
+
+- **Keep typing.** Your focus stays where it is unless you ask for it to move.
+- **Your work stays open.** Agents cannot close terminals, chats, browser tabs or tabs with unsaved changes.
+
+## Good to know
+
+- "Enable tools" must be on for the host.
+- It works for agents in Paseo chats. Agents that run inside a terminal, such as the Claude Code command line, do not get the tools.
+- If several Paseo windows or devices are open, the one you used last changes.
+- The agent, and so its provider, receives the titles and file paths of the open tabs. Nothing is sent to other services.
