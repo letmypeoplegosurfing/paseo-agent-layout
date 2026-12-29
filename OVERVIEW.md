@@ -1,4 +1,4 @@
-Say "open the report beside you" and the report opens beside the chat. Agent Layout lets the agents in your Paseo chats open files and arrange the panes of their workspace.
+Say "open the report beside you" and the report opens beside the chat. Agent Layout gives the agents in your Paseo chats tools to open files, split panes and arrange the window layout of their workspace.
 
 ## Ask in your own words
 
