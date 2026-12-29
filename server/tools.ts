@@ -31,7 +31,8 @@ const position = z
   .enum(["auto", "tab", "left", "right", "top", "bottom", "explorer"])
   .default("auto")
   .describe(
-    "auto: beside you, in a pane that is already there, else in a new one on the right. " +
+    "auto: a tab in the pane that already shows documents, code or previews, else a new pane on " +
+      "the right of you, or above you if the window is taller than wide. Prefer it unless the user names a side. " +
       "left, right, top, bottom: split a new pane off. tab: a tab in the pane of relativeTo. " +
       "explorer: the right sidebar.",
   );

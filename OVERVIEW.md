@@ -10,6 +10,8 @@ Say "open the report beside you" and the report opens beside the chat. Agent Lay
 
 Agents can open files, the diff, the pull request, terminals and chats, in a new split or in a pane you already have. They can also move, focus and close tabs.
 
+If you do not name a side, documents, code and previews open as a tab in the pane where you already look at them, and never cover a chat. Without such a pane, a new one opens on the right, or above the chat if the window is taller than wide, such as on an upright monitor.
+
 ## You stay in control
 
 - **Keep typing.** Your focus stays where it is unless you ask for it to move.

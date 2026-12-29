@@ -8,6 +8,9 @@ import type { Caller, Command, Place, Result } from "../shared/layout";
 /** Closing one of these ends or hides work. */
 const KEPT = ["paseo/terminal", "paseo/agent", "paseo/subagent", "paseo/draft", "paseo/browser"];
 
+/** Panes that show one of these are for talking and commands, not for documents, code and previews. */
+const TALK = ["paseo/terminal", "paseo/agent", "paseo/subagent", "paseo/draft"];
+
 const CLOSE_MS = 1_500;
 
 export async function arrange(
@@ -15,11 +18,13 @@ export async function arrange(
   directory: string | null,
   caller: Caller,
   command: Command,
+  /** The window is taller than wide, so panes fit better above each other. */
+  isTall: boolean,
 ): Promise<Result> {
   const before = layout.get();
   if (before.panes.length === 0) return { status: "unknown-workspace" };
   try {
-    const tabId = run(layout, before, caller, inWorkspace(command, directory));
+    const tabId = run(layout, before, caller, inWorkspace(command, directory), isTall);
     if (command.action === "close") await closed(layout, command.tabId);
     return { status: "done", tabId, layout: describe(layout.get(), caller) };
   } catch (error) {
@@ -53,12 +58,13 @@ function run(
   before: PluginWorkspaceLayoutState,
   caller: Caller,
   command: Command,
+  isTall: boolean,
 ): string | undefined {
   if (command.action === "get") return undefined;
   if (command.action === "open") {
     const { panelId, params, place, focus } = command;
     const known = new Set(before.tabs.map(({ id }) => id));
-    const placement = placementOf(before, caller, place);
+    const placement = placementOf(before, caller, place, panelId, isTall);
     const { tabId } = layout.open({ panelId, params }, { placement });
     if (known.has(tabId) && place.position !== "auto") layout.move(tabId, placement);
     if (!focus) keepFocus(layout, before, tabId);
@@ -70,7 +76,7 @@ function run(
   if (command.action === "focus") {
     layout.focus(tab.id);
   } else if (command.action === "move") {
-    layout.move(tab.id, placementOf(before, caller, command.place));
+    layout.move(tab.id, placementOf(before, caller, command.place, tab.panelId, isTall));
     keepFocus(layout, before, tab.id);
   } else {
     if (KEPT.includes(tab.panelId)) throw new Error("Only the user can close terminals and chats.");
@@ -99,6 +105,9 @@ function placementOf(
   { panes, tabs, focusedPaneId }: PluginWorkspaceLayoutState,
   caller: Caller,
   { position, relativeTo, size }: Place,
+  /** What is placed. */
+  panelId: string,
+  isTall: boolean,
 ): PluginTabPlacement {
   if (position === "explorer") return { type: "explorer" };
   const main = panes.filter(({ kind }) => kind === "main");
@@ -113,10 +122,33 @@ function placementOf(
   if (position === "tab") return { type: "pane", paneId };
   if (position !== "auto") return { type: "split", paneId, side: position, size };
   const index = main.findIndex(({ id }) => id === paneId);
-  const beside = main[index + 1] ?? main[index - 1];
+  const [next, previous] = [main[index + 1], main[index - 1]];
+  const beside = TALK.includes(panelId)
+    ? isTall
+      ? (previous ?? next)
+      : (next ?? previous)
+    : nearest(
+        main.filter((pane) => {
+          // The pane to be beside of, and the chat of the agent, stay as they are.
+          if (pane.id === own || (relativeTo && pane.id === paneId)) return false;
+          const shown = tabs.find(({ id }) => id === pane.activeTabId);
+          return !shown || !TALK.includes(shown.panelId);
+        }),
+        (pane) => main.indexOf(pane) - index,
+        isTall,
+      );
   return beside
     ? { type: "pane", paneId: beside.id }
-    : { type: "split", paneId, side: "right", size };
+    : { type: "split", paneId, side: isTall ? "top" : "right", size };
+}
+
+/** The pane with the least distance. Of two, the one before in a tall window, else the one after. */
+function nearest<Pane>(panes: Pane[], distanceOf: (pane: Pane) => number, isTall: boolean): Pane | undefined {
+  const rank = (pane: Pane) => {
+    const distance = distanceOf(pane);
+    return Math.abs(distance) + (distance < 0 === isTall ? 0 : 0.5);
+  };
+  return [...panes].sort((a, b) => rank(a) - rank(b))[0];
 }
 
 function isOwn(tab: PluginWorkspaceLayoutState["tabs"][number], caller: Caller): boolean {

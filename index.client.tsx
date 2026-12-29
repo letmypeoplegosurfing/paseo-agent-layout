@@ -1,4 +1,5 @@
 import type { PluginClientContext } from "@getpaseo/plugin/client";
+import { Dimensions } from "react-native";
 import { isActive, onActivity } from "./client/activity";
 import { arrange } from "./client/arrange";
 import { Guide, guideMessages } from "./client/guide";
@@ -22,7 +23,8 @@ export default function contribute(client: PluginClientContext) {
       const directory =
         workspace.directory ?? (await workspace.refresh().catch(() => null))?.workspaceDirectory;
       const layout = client.workspaceLayout(workspaceId);
-      const result = await arrange(layout, directory ?? null, caller, command);
+      const { width, height } = Dimensions.get("window");
+      const result = await arrange(layout, directory ?? null, caller, command, height > width);
       await client.rpc(resultRpc, { id, result }).catch(() => undefined);
     },
   );
