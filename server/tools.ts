@@ -1,4 +1,4 @@
-import { stat } from "node:fs/promises";
+import { realpath, stat } from "node:fs/promises";
 import { homedir } from "node:os";
 import path from "node:path";
 import { z } from "zod";
@@ -8,6 +8,8 @@ import type { Apps } from "./apps";
 export interface ToolCaller extends Caller {
   /** Relative file paths start here. */
   cwd: string;
+  /** The folder of the workspace, if it is known. */
+  root: string | null;
 }
 
 export interface LayoutTool<Input extends z.ZodType = z.ZodType> {
@@ -25,7 +27,24 @@ export const guidance =
   "You run inside the Paseo app. Its window shows your chat in a pane, next to files " +
   "and other tabs. To show a file to the user or to split, move or close panes, use the layout_* " +
   "tools (layout_get, layout_open, layout_move, layout_focus, layout_close). Commands for iTerm2, " +
-  "tmux or `open` do not reach this window.";
+  "tmux or `open` do not reach this window. The user can click file paths in your messages. Paseo " +
+  "cannot open a path that leaves the workspace through a symbolic link, so write the real absolute " +
+  "path of such a file.";
+
+function isInside(root: string, file: string): boolean {
+  const relative = path.relative(root, file);
+  return relative !== ".." && !relative.startsWith(`..${path.sep}`) && !path.isAbsolute(relative);
+}
+
+/**
+ * Paseo refuses a path in the workspace that leaves it through a link, such as a linked folder of
+ * another project, but opens the real path of the same file.
+ */
+export async function openablePath(root: string | null, file: string): Promise<string> {
+  if (!root || !isInside(root, file)) return file;
+  const [realRoot, realFile] = await Promise.all([realpath(root), realpath(file)]);
+  return isInside(realRoot, realFile) ? file : realFile;
+}
 
 const position = z
   .enum(["auto", "tab", "left", "right", "top", "bottom", "explorer"])
@@ -85,7 +104,7 @@ export const layoutTools: LayoutTool[] = [
           [file, view, terminalId, agentId].filter(Boolean).length === 1,
         "Give exactly one of file, view, terminalId and agentId.",
       ),
-    async command(input, { cwd }) {
+    async command(input, { cwd, root }) {
       const open = (panelId: string, params: Record<string, string | number>): Command => ({
         action: "open",
         panelId,
@@ -102,7 +121,7 @@ export const layoutTools: LayoutTool[] = [
       if (!info.isFile()) throw new Error(`${file} is not a file.`);
       const { lineStart, lineEnd } = input;
       return open("paseo/file", {
-        path: file,
+        path: await openablePath(root, file),
         ...(lineStart && { lineStart }),
         ...(lineStart && lineEnd && { lineEnd: Math.max(lineStart, lineEnd) }),
       });
@@ -134,11 +153,11 @@ export async function runTool(
   apps: Apps,
   tool: LayoutTool,
   input: unknown,
-  { cwd, ...caller }: ToolCaller,
+  { cwd, root, ...caller }: ToolCaller,
 ): Promise<string> {
   const parsed = tool.input.safeParse(input);
   if (!parsed.success) throw new Error(z.prettifyError(parsed.error));
-  const command = await tool.command(parsed.data, { cwd, ...caller });
+  const command = await tool.command(parsed.data, { cwd, root, ...caller });
   const { tabId, layout } = await apps.run(caller, command);
   return JSON.stringify(tabId ? { tabId, layout } : layout);
 }

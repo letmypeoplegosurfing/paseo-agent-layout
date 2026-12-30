@@ -1,4 +1,4 @@
-# Agent Layout
+# Agent Window Control
 
 **"Open the report beside you."** That is all it takes. Agents in [Paseo](https://paseo.sh) chats can open files and arrange the panes of their workspace for you.
 

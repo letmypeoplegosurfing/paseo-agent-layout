@@ -22,9 +22,11 @@ export default function contribute(server: PluginServerContext) {
       name: tool.name,
       description: tool.description,
       input: tool.input,
-      async execute(input, { agent }) {
+      async execute(input, { agent, paseo }) {
         if (!agent.workspaceId) throw new Error("This agent is not in a workspace.");
-        const caller = { workspaceId: agent.workspaceId, agentId: agent.id, cwd: agent.cwd };
+        const { workspaceId, id: agentId, cwd } = agent;
+        const workspace = await paseo.workspaces.ref(workspaceId).refresh().catch(() => null);
+        const caller = { workspaceId, agentId, cwd, root: workspace?.workspaceDirectory ?? null };
         return { text: await runTool(apps, tool, input, caller) };
       },
     }),
